@@ -119,13 +119,13 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Manrope', system-ui, sans-serif;
+    font-family: 'Golos Text', system-ui, sans-serif;
     background: var(--gradient-hero);
     background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5 {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Unbounded', system-ui, sans-serif;
     letter-spacing: -0.02em;
   }
 
@@ -193,3 +193,6 @@ body { background: hsl(var(--background)); }
 .glass-strong.rounded-3xl, .glass-strong.rounded-2xl { border-radius: 12px; }
 .reveal { transition-duration: .4s; transform: translateY(10px); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } *, *::before, *::after { animation-duration: .01ms !important; } }
+
+html { scroll-padding-top: 90px; }
+#top h1 { font-size: clamp(2rem, 4.1vw, 4.25rem); line-height: 1.18; letter-spacing: -.045em; overflow-wrap: anywhere; }
