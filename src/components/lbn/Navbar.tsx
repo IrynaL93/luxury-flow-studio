@@ -1,82 +1,17 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useLang } from "@/contexts/LangContext";
 import { translations as T } from "@/i18n/translations";
 import logo from "@/assets/logo.png";
-import { Menu, X } from "lucide-react";
-
-const links = [
-  { id: "about", key: "about" as const },
-  { id: "services", key: "services" as const },
-  { id: "work", key: "work" as const },
-  { id: "process", key: "process" as const },
-  { id: "stack", key: "stack" as const },
-  { id: "contact", key: "contact" as const },
-];
-
-export const Navbar = () => {
-  const { lang, setLang } = useLang();
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-
-  return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "py-3" : "py-5"}`}>
-      <div className="container">
-        <nav className={`flex items-center justify-between rounded-2xl px-5 py-3 transition-all ${scrolled ? "glass-strong shadow-card" : "glass"}`}>
-          <a href="#top" className="flex items-center gap-2.5 group">
-            <img src={logo} alt="LBN Flow logo" className="h-8 w-8 group-hover:scale-110 transition-transform" />
-            <span className="font-display font-bold text-lg tracking-tight">LBN Flow</span>
-          </a>
-          <ul className="hidden lg:flex items-center gap-1">
-            {links.map((l) => (
-              <li key={l.id}>
-                <a href={`#${l.id}`} className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg">
-                  {T.nav[l.key][lang]}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center text-xs font-medium glass rounded-full p-0.5">
-              {(["ua", "en"] as const).map((code) => (
-                <button
-                  key={code}
-                  onClick={() => setLang(code)}
-                  className={`px-3 py-1.5 rounded-full transition-all ${lang === code ? "bg-gradient-primary text-primary-foreground shadow-glow" : "text-muted-foreground hover:text-foreground"}`}
-                  aria-label={`Switch to ${code.toUpperCase()}`}
-                >
-                  {code.toUpperCase()}
-                </button>
-              ))}
-            </div>
-            <a href="#contact" className="hidden md:inline-flex items-center px-4 py-2 rounded-full bg-gradient-primary text-primary-foreground text-sm font-semibold shadow-glow hover:scale-105 transition-transform">
-              {T.nav.cta[lang]}
-            </a>
-            <button className="lg:hidden p-2 text-foreground" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu">
-              {open ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-        </nav>
-        {open && (
-          <div className="lg:hidden mt-2 glass-strong rounded-2xl p-4 animate-fade-in">
-            <ul className="flex flex-col gap-1">
-              {links.map((l) => (
-                <li key={l.id}>
-                  <a href={`#${l.id}`} onClick={() => setOpen(false)} className="block px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/40 rounded-lg transition">
-                    {T.nav[l.key][lang]}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    </header>
-  );
+import { Menu, X, ArrowUpRight } from "lucide-react";
+const links=[{id:"about",key:"about"},{id:"services",key:"services"},{id:"work",key:"work"},{id:"process",key:"process"},{id:"stack",key:"stack"},{id:"contact",key:"contact"}] as const;
+export const Navbar=()=>{
+ const {lang,setLang}=useLang(); const [open,setOpen]=useState(false);
+ return <header className="fixed inset-x-0 top-0 z-50 bg-background border-b border-border"><div className="container">
+ <nav className="flex items-center justify-between gap-3 h-[72px]" aria-label={lang==="ua"?"Головна навігація":"Main navigation"}>
+ <a href="#top" onClick={()=>setOpen(false)} className="flex items-center gap-2 shrink-0"><img src={logo} alt="" className="h-9 w-9 object-contain"/><span className="font-display font-semibold text-sm tracking-tight">LBN Flow</span></a>
+ <ul className="hidden xl:flex items-center gap-5">{links.filter(l=>l.id!=="contact").map(l=><li key={l.id}><a href={`#${l.id}`} className="text-sm text-muted-foreground hover:text-foreground transition-colors">{T.nav[l.key][lang]}</a></li>)}</ul>
+ <div className="flex items-center gap-3 sm:gap-5"><div className="flex items-center gap-2 font-mono text-xs">{(["ua","en"] as const).map((code,i)=><span key={code} className="flex items-center gap-2">{i===1&&<span className="text-muted-foreground">/</span>}<button type="button" aria-pressed={lang===code} onClick={()=>setLang(code)} className={lang===code?"text-primary-glow font-bold":"text-muted-foreground hover:text-foreground"}>{code.toUpperCase()}</button></span>)}</div>
+ <a href="#contact" className="hidden sm:inline-flex items-center gap-2 border border-border px-4 py-2.5 text-sm hover:border-primary transition-colors">{T.nav.cta[lang]}<ArrowUpRight size={15}/></a>
+ <button type="button" className="xl:hidden p-2" aria-expanded={open} aria-controls="mobile-nav" aria-label={lang==="ua"?"Меню":"Menu"} onClick={()=>setOpen(v=>!v)}>{open?<X size={22}/>:<Menu size={22}/>}</button></div></nav>
+ {open&&<ul id="mobile-nav" className="xl:hidden border-t border-border pb-4 max-h-[70vh] overflow-auto">{links.map((l,i)=><li key={l.id}><a href={`#${l.id}`} onClick={()=>setOpen(false)} className="flex items-center gap-4 border-b border-border py-4"><span className="font-mono text-xs text-primary-glow">{String(i+1).padStart(2,"0")}</span>{T.nav[l.key][lang]}</a></li>)}</ul>}</div></header>;
 };
