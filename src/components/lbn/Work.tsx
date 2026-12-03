@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLang } from "@/contexts/LangContext";
 import { ArrowUpRight, Globe } from "lucide-react";
 import unek from "@/assets/case-unek.png";
@@ -15,9 +16,13 @@ const projects = [
 ];
 export const Work = () => {
  const {lang}=useLang(); const ua=lang==="ua";
+ const [filter,setFilter]=useState("All");
+ const platforms=["All","WordPress","Horoshop","Framer","Weblium","Custom HTML/CSS/JS"];
+ const visible=projects.filter(p=>filter==="All"||p.tech.includes(filter));
  return <section id="work" className="py-20 md:py-24"><div className="container">
  <div className="mb-10 max-w-3xl"><p className="text-xs uppercase tracking-widest text-primary-glow mb-3">{ua?"Портфоліо":"Selected work"}</p><h2 className="font-display font-bold text-4xl md:text-5xl mb-4">{ua?"Реалізовані проєкти":"Selected projects"}</h2><p className="text-muted-foreground">{ua?"Веброзробка для локального та міжнародного бізнесу.":"Web development for local and international businesses."}</p></div>
- <div className="grid md:grid-cols-2 gap-6">{projects.map((p,i)=><article key={p.name} className="group border border-border bg-card rounded-xl overflow-hidden flex flex-col">
+ <div className="flex flex-wrap gap-2 mb-8" aria-label={ua?"Фільтр за платформою":"Filter by platform"}>{platforms.map(platform=><button key={platform} type="button" aria-pressed={filter===platform} onClick={()=>setFilter(platform)} className={`px-4 py-2 rounded-md border text-sm transition-colors ${filter===platform?"bg-primary text-primary-foreground border-primary":"border-border text-muted-foreground hover:text-foreground"}`}>{platform==="All"?(ua?"Усі проєкти":"All projects"):platform}</button>)}</div>
+ <div className="grid md:grid-cols-2 gap-6">{visible.map((p,i)=><article key={p.name} className="group border border-border bg-card rounded-xl overflow-hidden flex flex-col">
  <div className="aspect-[16/10] relative overflow-hidden border-b border-border" style={{background:p.color}}>
  {p.image?<img src={p.image} alt={p.name} loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"/>:<div className="h-full flex flex-col items-center justify-center gap-3 p-8 text-center"><Globe size={28} className="text-white/60"/><span className="font-display text-2xl md:text-3xl text-white">{p.name}</span><span className="text-sm text-white/70">{p.url?.replace("https://","")}</span></div>}
  <span className="absolute top-3 left-3 bg-background/90 text-xs px-2 py-1 rounded font-mono">{String(i+1).padStart(2,"0")}</span>
