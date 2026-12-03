@@ -9,7 +9,7 @@ const projects = [
  {name:"Smartum Shop",url:"https://smartumshop.com",ua:"Інтернет-магазин.",en:"Online store.",tech:["Horoshop","E-commerce"],color:"#243044"},
  {name:"Сорока Ворона / Soroka Vorona",url:"https://sorokavoronabooks.com.ua",ua:"Продуктовий лендинг для дитячої книжки.",en:"Product landing page for a children’s book.",tech:["Custom HTML/CSS/JS","Landing page"],color:"#30352e"},
  {name:"UNEK Energy",url:"https://unekenergy.com.ua",image:unek,ua:"Корпоративний сайт енергетичної компанії.",en:"Corporate website for an energy company.",tech:["WordPress","B2B"],color:"#192d36"},
- {name:"Neurocalligraphy",url:"https://neurocalligraphy.com.ua",ua:"Освітній вебпроєкт.",en:"Educational website.",tech:["Landing page"],color:"#302c42"},
+ {name:"Neurocalligraphy",url:"https://neurocalligraphy.com.ua",ua:"Освітній вебпроєкт.",en:"Educational website.",tech:["Weblium","Landing page"],color:"#302c42"},
  {name:"UGC Creator",image:ugc,ua:"Персональний сайт-портфоліо.",en:"Personal portfolio website.",tech:["Framer","Portfolio"],color:"#302b28"},
  {name:"Формула стрункості / Formula Strunkosti",url:"https://formulastrunkosti.com.ua",ua:"Вебпроєкт у сфері краси та здоров’я.",en:"Beauty and wellness website.",tech:["Horoshop","E-commerce"],color:"#352b35"}
 ];
