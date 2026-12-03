@@ -1,60 +1,26 @@
 import { useLang } from "@/contexts/LangContext";
-import { translations as T } from "@/i18n/translations";
-import { useReveal } from "@/hooks/use-reveal";
-import mcast from "@/assets/case-mcast.png";
+import { ArrowUpRight, Globe } from "lucide-react";
 import unek from "@/assets/case-unek.png";
-import imperial from "@/assets/case-imperial.png";
 import ugc from "@/assets/case-ugc.jpg";
-import sofia from "@/assets/case-sofia.png";
-import powerhub from "@/assets/case-powerhub.png";
-import { ArrowUpRight } from "lucide-react";
 
-const images = [mcast, unek, imperial, ugc, sofia, powerhub];
-const techs = [
-  ["WordPress", "Elementor", "PHP"],
-  ["WordPress", "WPBakery", "Forms API"],
-  ["WordPress", "Nicepage", "Custom CSS"],
-  ["Framer", "Motion", "CMS"],
-  ["HTML/CSS", "JS", "Custom"],
-  ["WordPress", "WooCommerce", "Booking"],
+const projects = [
+ {name:"GASHA Diamond Atelier",url:"https://gashadiamond.com",ua:"Ювелірне онлайн-ательє: каталог діамантів, три мови, форми запитів та аналітика.",en:"Bespoke jewelry atelier: diamond catalog, three languages, inquiry forms and analytics.",tech:["WordPress","Polylang","GA4"],color:"#32131e"},
+ {name:"RIVIERA Restaurant",url:"https://riviera-sanya.com",ua:"Ресторан у Китаї: двомовне меню, кошик, доставка та заявки в Telegram.",en:"Restaurant in China: bilingual menu, cart, delivery and Telegram orders.",tech:["WordPress","Telegram"],color:"#13243b"},
+ {name:"Smartum Shop",url:"https://smartumshop.com",ua:"Інтернет-магазин.",en:"Online store.",tech:["E-commerce"],color:"#243044"},
+ {name:"Сорока Ворона / Soroka Vorona",url:"https://sorokavoronabooks.com.ua",ua:"Книжковий інтернет-магазин.",en:"Online bookstore.",tech:["E-commerce"],color:"#30352e"},
+ {name:"UNEK Energy",url:"https://unekenergy.com.ua",image:unek,ua:"Корпоративний сайт енергетичної компанії.",en:"Corporate website for an energy company.",tech:["WordPress","B2B"],color:"#192d36"},
+ {name:"Neurocalligraphy",url:"https://neurocalligraphy.com.ua",ua:"Освітній вебпроєкт.",en:"Educational website.",tech:["Landing page"],color:"#302c42"},
+ {name:"UGC Creator",image:ugc,ua:"Персональний сайт-портфоліо.",en:"Personal portfolio website.",tech:["Framer","Portfolio"],color:"#302b28"},
+ {name:"Формула стрункості / Formula Strunkosti",url:"https://formulastrunkosti.com.ua",ua:"Вебпроєкт у сфері краси та здоров’я.",en:"Beauty and wellness website.",tech:["Website"],color:"#352b35"}
 ];
-
 export const Work = () => {
-  const { lang } = useLang();
-  const ref = useReveal<HTMLDivElement>();
-  const items = T.work.items[lang];
-  return (
-    <section id="work" className="py-24 md:py-32" ref={ref}>
-      <div className="container">
-        <div className="reveal max-w-3xl mb-16">
-          <div className="inline-block px-4 py-1.5 rounded-full glass text-xs font-medium text-primary-glow mb-4">{T.work.tag[lang]}</div>
-          <h2 className="font-display font-bold text-4xl md:text-5xl mb-4">{T.work.title[lang]}</h2>
-          <p className="text-lg text-muted-foreground">{T.work.subtitle[lang]}</p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((item, i) => (
-            <article key={item.name} className="reveal group relative glass-strong rounded-3xl overflow-hidden hover:shadow-glow transition-all hover:-translate-y-1">
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <img src={images[i]} alt={`${item.name} case study screenshot`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-                <div className="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full glass-strong opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ArrowUpRight size={18} />
-                </div>
-              </div>
-              <div className="p-7">
-                <div className="text-xs text-primary-glow font-medium uppercase tracking-wider mb-2">{item.cat}</div>
-                <h3 className="font-display font-bold text-2xl mb-2">{item.name}</h3>
-                <p className="text-muted-foreground mb-4">{item.desc}</p>
-                <div className="flex flex-wrap gap-2">
-                  {techs[i].map((tg) => (
-                    <span key={tg} className="px-3 py-1 rounded-full bg-muted/60 text-xs text-foreground/80 border border-border/60">{tg}</span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+ const {lang}=useLang(); const ua=lang==="ua";
+ return <section id="work" className="py-20 md:py-24"><div className="container">
+ <div className="mb-10 max-w-3xl"><p className="text-xs uppercase tracking-widest text-primary-glow mb-3">{ua?"Портфоліо":"Selected work"}</p><h2 className="font-display font-bold text-4xl md:text-5xl mb-4">{ua?"Реалізовані проєкти":"Selected projects"}</h2><p className="text-muted-foreground">{ua?"Веброзробка для локального та міжнародного бізнесу.":"Web development for local and international businesses."}</p></div>
+ <div className="grid md:grid-cols-2 gap-6">{projects.map((p,i)=><article key={p.name} className="group border border-border bg-card rounded-xl overflow-hidden flex flex-col">
+ <div className="aspect-[16/10] relative overflow-hidden border-b border-border" style={{background:p.color}}>
+ {p.image?<img src={p.image} alt={p.name} loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"/>:<div className="h-full flex flex-col items-center justify-center gap-3 p-8 text-center"><Globe size={28} className="text-white/60"/><span className="font-display text-2xl md:text-3xl text-white">{p.name}</span><span className="text-sm text-white/70">{p.url?.replace("https://","")}</span></div>}
+ <span className="absolute top-3 left-3 bg-background/90 text-xs px-2 py-1 rounded font-mono">{String(i+1).padStart(2,"0")}</span>
+ </div><div className="p-5 md:p-7 flex flex-col flex-1"><h3 className="font-display font-semibold text-xl md:text-2xl mb-2">{p.name}</h3><p className="text-muted-foreground mb-5 flex-1">{ua?p.ua:p.en}</p><div className="flex flex-wrap gap-2 mb-4">{p.tech.map(t=><span key={t} className="text-xs border border-border rounded px-2 py-1">{t}</span>)}</div>{p.url&&<a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary-glow text-sm font-medium hover:underline">{ua?"Переглянути сайт":"Visit website"}<ArrowUpRight size={16}/></a>}</div>
+ </article>)}</div></div></section>;
 };
