@@ -1,7 +1,7 @@
 import { useLang } from "@/contexts/LangContext";
 import { translations as T } from "@/i18n/translations";
 import { useReveal } from "@/hooks/use-reveal";
-import { Quote } from "lucide-react";
+import { Star } from "lucide-react";
 
 export const Testimonials = () => {
   const { lang } = useLang();
@@ -16,9 +16,9 @@ export const Testimonials = () => {
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {items.map((item, i) => (
-            <blockquote key={i} className="reveal glass-strong rounded-3xl p-8 flex flex-col">
-              <Quote className="text-primary-glow mb-4" size={32} />
-              <p className="text-foreground/90 text-lg leading-relaxed flex-1">"{item.q}"</p>
+            <blockquote key={i} className="reveal glass-strong rounded-xl p-6 flex flex-col">
+              <div className="flex items-center gap-1 text-primary-glow mb-4" aria-label="5 out of 5">{Array.from({length:5},(_,n)=><Star key={n} size={15} fill="currentColor" aria-hidden="true"/>)}<span className="ml-2 text-sm font-medium">5.0</span></div>
+              <p className="text-foreground/90 text-base leading-relaxed flex-1">"{item.q}"</p>
               <footer className="mt-6 pt-6 border-t border-border/60 text-sm text-muted-foreground">— {item.a}</footer>
             </blockquote>
           ))}
