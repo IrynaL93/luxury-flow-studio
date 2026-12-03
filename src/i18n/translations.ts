@@ -111,21 +111,10 @@ export const translations = {
     title: { ua: "Інструменти, яким ми довіряємо", en: "Tools we trust" },
   },
   testimonials: {
-    tag: { ua: "Відгуки", en: "Testimonials" },
-    title: { ua: "Що кажуть клієнти", en: "What clients say" },
-    items: {
-      ua: [
-        { q: "Ірина зібрала нам сайт і CRM за 3 тижні. Заявки пішли вже з першого тижня.", a: "Власник, MCAST" },
-        { q: "Команда LBN Flow — це повний цикл без головного болю. Все працює, як годинник.", a: "CEO, UNEK Energy" },
-        { q: "Преміальний підхід, преміальний результат. Рекомендую без сумнівів.", a: "Founder, Imperial Drive" },
-      ],
-      en: [
-        { q: "Iryna delivered our site and CRM in 3 weeks. Leads came in the first week.", a: "Owner, MCAST" },
-        { q: "LBN Flow is full-cycle with zero headache. Everything works like clockwork.", a: "CEO, UNEK Energy" },
-        { q: "Premium approach, premium result. Recommend without hesitation.", a: "Founder, Imperial Drive" },
-      ],
-    },
-  },
+ tag: { ua: "Відгуки", en: "Testimonials" },
+ title: { ua: "Що кажуть клієнти", en: "What clients say" },
+ items: { ua: [{"q":"Ірина чудово виконала запитані зміни до шаблону сайту. Фінальний результат відповідав вимогам і покращив загальну зручність використання шаблону.","a":"vyshnevetskiy · Framer"},{"q":"Робота виконаний на вищому рівня. Чудова і швидка комунікація. Правки і корегування вносилися дуже швидко. Рекомендую до співпраці!","a":"Кирилл Горобченко · Хорошоп"},{"q":"Чудово виконана робота. Всі правки враховано, комунікація приємна, швидка і професійна. Рекомендую виконавця!","a":"Ihor Syniuk · KeyCRM / UTM"},{"q":"Все зробила чітко по тз вчасно. Рекомендую даного фрілансера до співпраці.","a":"Микола Смірнов · UNEK Energy"},{"q":"Ірина постійно була на зв’язку, швидко реагувала на запити. У процесі роботи в мене з’являлися додаткові правки, які вона уважно врахувала і якісно виконала.","a":"Антон С. · Weblium"},{"q":"Результат перевершив очікування — сайт вийшов теплим, продуманим і дуже “живим”. Рекомендую щиро!","a":"Маргарита Пауль-Веригина · Landing Page"}], en: [{"q":"Iryna did a great job implementing the requested modifications to the website template. The final result aligned well with the requirements and improved the overall usability of the template. Well done!","a":"vyshnevetskiy · Framer"},{"q":"The work was completed to a high standard. Excellent and quick communication. Revisions and adjustments were made very quickly. Highly recommended!","a":"Kirill Horobchenko · Horoshop"},{"q":"Excellent work. All revisions were addressed, and communication was pleasant, fast and professional. Highly recommended!","a":"Ihor Syniuk · KeyCRM / UTM"},{"q":"Everything was completed according to the specifications and on time. I recommend working with this freelancer.","a":"Mykola Smirnov · UNEK Energy"},{"q":"Iryna stayed in touch and responded quickly to requests. Additional revisions came up during the project, and she carefully addressed and implemented them.","a":"Anton S. · Weblium"},{"q":"The result exceeded expectations — the website turned out warm, thoughtful and very lively. I sincerely recommend her!","a":"Margarita Paul-Verigina · Landing Page"}] },
+ },
   contact: {
     tag: { ua: "Контакти", en: "Contact" },
     title: { ua: "Готові обговорити ваш проєкт?", en: "Ready to discuss your project?" },
