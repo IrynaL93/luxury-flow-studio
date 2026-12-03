@@ -6,12 +6,12 @@ import ugc from "@/assets/case-ugc.jpg";
 const projects = [
  {name:"GASHA Diamond Atelier",url:"https://gashadiamond.com",ua:"Ювелірне онлайн-ательє: каталог діамантів, три мови, форми запитів та аналітика.",en:"Bespoke jewelry atelier: diamond catalog, three languages, inquiry forms and analytics.",tech:["WordPress","Polylang","GA4"],color:"#32131e"},
  {name:"RIVIERA Restaurant",url:"https://riviera-sanya.com",ua:"Ресторан у Китаї: двомовне меню, кошик, доставка та заявки в Telegram.",en:"Restaurant in China: bilingual menu, cart, delivery and Telegram orders.",tech:["WordPress","Telegram"],color:"#13243b"},
- {name:"Smartum Shop",url:"https://smartumshop.com",ua:"Інтернет-магазин.",en:"Online store.",tech:["E-commerce"],color:"#243044"},
- {name:"Сорока Ворона / Soroka Vorona",url:"https://sorokavoronabooks.com.ua",ua:"Книжковий інтернет-магазин.",en:"Online bookstore.",tech:["E-commerce"],color:"#30352e"},
+ {name:"Smartum Shop",url:"https://smartumshop.com",ua:"Інтернет-магазин.",en:"Online store.",tech:["Horoshop","E-commerce"],color:"#243044"},
+ {name:"Сорока Ворона / Soroka Vorona",url:"https://sorokavoronabooks.com.ua",ua:"Продуктовий лендинг для дитячої книжки.",en:"Product landing page for a children’s book.",tech:["Custom HTML/CSS/JS","Landing page"],color:"#30352e"},
  {name:"UNEK Energy",url:"https://unekenergy.com.ua",image:unek,ua:"Корпоративний сайт енергетичної компанії.",en:"Corporate website for an energy company.",tech:["WordPress","B2B"],color:"#192d36"},
  {name:"Neurocalligraphy",url:"https://neurocalligraphy.com.ua",ua:"Освітній вебпроєкт.",en:"Educational website.",tech:["Landing page"],color:"#302c42"},
  {name:"UGC Creator",image:ugc,ua:"Персональний сайт-портфоліо.",en:"Personal portfolio website.",tech:["Framer","Portfolio"],color:"#302b28"},
- {name:"Формула стрункості / Formula Strunkosti",url:"https://formulastrunkosti.com.ua",ua:"Вебпроєкт у сфері краси та здоров’я.",en:"Beauty and wellness website.",tech:["Website"],color:"#352b35"}
+ {name:"Формула стрункості / Formula Strunkosti",url:"https://formulastrunkosti.com.ua",ua:"Вебпроєкт у сфері краси та здоров’я.",en:"Beauty and wellness website.",tech:["Horoshop","E-commerce"],color:"#352b35"}
 ];
 export const Work = () => {
  const {lang}=useLang(); const ua=lang==="ua";
