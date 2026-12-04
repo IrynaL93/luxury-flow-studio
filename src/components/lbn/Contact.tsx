@@ -7,7 +7,7 @@ export const Contact = () => {
   const { lang } = useLang();
   const ref = useReveal<HTMLDivElement>();
   return (
-    <section id="contact" className="py-24 md:py-32" ref={ref}>
+    <section id="contact" className="py-14 md:py-20" ref={ref}>
       <div className="container">
         <div className="reveal border-t border-border pt-10 md:pt-16">
           <div className="relative grid gap-12 lg:gap-24 lg:grid-cols-[1fr_1fr] lg:items-start">
