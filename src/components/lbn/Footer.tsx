@@ -7,7 +7,7 @@ import { Mail, Send, Instagram, Linkedin } from "lucide-react";
 export const Footer = () => {
   const { lang } = useLang();
   return (
-    <footer className="border-t border-border/60 py-12 mt-12">
+    <footer className="border-t border-border/60 py-8">
       <div className="container">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
@@ -19,16 +19,16 @@ export const Footer = () => {
           </div>
           <div className="flex flex-wrap justify-center items-center gap-3">
             <a
-  href="https://t.me/lbn_flow" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:bg-primary/20 transition">
+  href="https://t.me/lbn_flow" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition">
   <Send size={16} />
 </a>
-            <a href="mailto:agencysmm2019@gmail.com" aria-label="Email" className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:bg-primary/20 transition">
+            <a href="mailto:agencysmm2019@gmail.com" aria-label="Email" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition">
               <Mail size={16} />
             </a>
-            <a href="https://www.instagram.com/lbnflow/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:bg-primary/20 transition"><Instagram size={16} /></a>
-            <a href="https://www.threads.com/@lbnflow" target="_blank" rel="noopener noreferrer" aria-label="Threads" className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:bg-primary/20 transition font-semibold">@</a>
-            <a href="https://www.linkedin.com/in/iryna-liubynetska/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:bg-primary/20 transition"><Linkedin size={16} /></a>
-            <a href="https://www.behance.net/irinalbnflow" target="_blank" rel="noopener noreferrer" aria-label="Behance" className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:bg-primary/20 transition font-semibold">Bē</a>
+            <a href="https://www.instagram.com/lbnflow/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition"><Instagram size={16} /></a>
+            <a href="https://www.threads.com/@lbnflow" target="_blank" rel="noopener noreferrer" aria-label="Threads" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition font-semibold">@</a>
+            <a href="https://www.linkedin.com/in/iryna-liubynetska/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition"><Linkedin size={16} /></a>
+            <a href="https://www.behance.net/irinalbnflow" target="_blank" rel="noopener noreferrer" aria-label="Behance" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition font-semibold">Bē</a>
           </div>
           <div className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} LBN Flow. {T.footer.rights[lang]}
