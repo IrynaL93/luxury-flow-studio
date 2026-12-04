@@ -198,7 +198,7 @@ html { scroll-padding-top: 90px; }
 #top h1 { font-size: clamp(2rem, 4.1vw, 4.25rem); line-height: 1.18; letter-spacing: -.045em; overflow-wrap: anywhere; }
 
 /* Editorial / Swiss studio system */
-:root, .dark { --background: 45 25% 96%; --foreground: 0 0% 10%; --card: 45 20% 93%; --card-foreground: 0 0% 10%; --muted: 45 12% 90%; --muted-foreground: 0 0% 36%; --primary: 4 75% 40%; --primary-foreground: 0 0% 100%; --primary-glow: 4 75% 40%; --border: 40 8% 78%; --input: 40 8% 78%; --secondary: 45 12% 90%; --secondary-foreground: 0 0% 10%; --accent: 4 75% 40%; --accent-foreground: 0 0% 100%; --radius: 0px; --gradient-primary: linear-gradient(0deg,#b92319,#b92319); --shadow-glow: none; --shadow-card: none; --shadow-elegant: none; }
+:root, .dark { --background: 222 47% 5%; --foreground: 210 40% 98%; --card: 222 40% 8%; --card-foreground: 210 40% 98%; --muted: 222 25% 14%; --muted-foreground: 215 20% 70%; --primary: 217 95% 60%; --primary-foreground: 222 47% 5%; --primary-glow: 199 100% 65%; --border: 217 30% 18%; --input: 217 30% 18%; --secondary: 222 30% 12%; --secondary-foreground: 210 40% 98%; --accent: 199 100% 60%; --accent-foreground: 222 47% 5%; --radius: 0px; --gradient-primary: linear-gradient(0deg,hsl(217 95% 60%),hsl(217 95% 60%)); --shadow-glow: none; --shadow-card: none; --shadow-elegant: none; }
 body { background: hsl(var(--background)); }
 main .glass, main .glass-strong { background: transparent; box-shadow: none; border-radius: 0; }
 main article { border-radius: 0; }
