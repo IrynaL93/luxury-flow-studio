@@ -16,9 +16,9 @@ export const Contact = () => {
               <h2 className="font-display font-bold text-4xl md:text-5xl mb-5">{T.contact.title[lang]}</h2>
               <p className="text-lg md:text-xl text-muted-foreground mb-8">{T.contact.subtitle[lang]}</p>
               <div className="flex flex-col gap-3">
-                <a href="mailto:agencysmm2019@gmail.com" className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary-glow transition-colors">
+                <a href="mailto:lbnflow.info@gmail.com" className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary-glow transition-colors">
                   <Mail size={18} />
-                  agencysmm2019@gmail.com
+                  lbnflow.info@gmail.com
                 </a>
                 <a href="https://t.me/lbn_flow" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary-glow transition-colors">
                   <Send size={18} />
@@ -26,7 +26,7 @@ export const Contact = () => {
                 </a>
               </div>
             </div>
-            <form action="mailto:agencysmm2019@gmail.com" method="post" encType="text/plain" className="grid gap-7">
+            <form action="mailto:lbnflow.info@gmail.com" method="post" encType="text/plain" className="grid gap-7">
               <label className="grid gap-2 text-sm font-medium text-foreground/90">
                 {T.contact.form.name[lang]}
                 <input name="name" type="text" required autoComplete="name" className="min-h-12 bg-transparent border-0 border-b border-border px-0 text-base text-foreground outline-none transition-colors focus:border-primary" />
