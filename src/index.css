@@ -125,7 +125,7 @@ All colors MUST be HSL.
   }
 
   h1, h2, h3, h4, h5 {
-    font-family: 'Unbounded', system-ui, sans-serif;
+    font-family: 'Golos Text', system-ui, sans-serif;
     letter-spacing: -0.02em;
   }
 
@@ -196,3 +196,13 @@ body { background: hsl(var(--background)); }
 
 html { scroll-padding-top: 90px; }
 #top h1 { font-size: clamp(2rem, 4.1vw, 4.25rem); line-height: 1.18; letter-spacing: -.045em; overflow-wrap: anywhere; }
+
+/* Editorial / Swiss studio system */
+:root, .dark { --background: 45 25% 96%; --foreground: 0 0% 10%; --card: 45 20% 93%; --card-foreground: 0 0% 10%; --muted: 45 12% 90%; --muted-foreground: 0 0% 36%; --primary: 4 75% 40%; --primary-foreground: 0 0% 100%; --primary-glow: 4 75% 40%; --border: 40 8% 78%; --input: 40 8% 78%; --secondary: 45 12% 90%; --secondary-foreground: 0 0% 10%; --accent: 4 75% 40%; --accent-foreground: 0 0% 100%; --radius: 0px; --gradient-primary: linear-gradient(0deg,#b92319,#b92319); --shadow-glow: none; --shadow-card: none; --shadow-elegant: none; }
+body { background: hsl(var(--background)); }
+main .glass, main .glass-strong { background: transparent; box-shadow: none; border-radius: 0; }
+main article { border-radius: 0; }
+#top h1 { font-size: clamp(2.7rem,6vw,6.2rem); line-height: .99; letter-spacing: -.065em; overflow-wrap: normal; }
+main h2 { letter-spacing: -.045em; }
+main .text-gradient-primary { color: hsl(var(--primary)); }
+main .shadow-glow, main .shadow-card, main .shadow-elegant { box-shadow: none; }
