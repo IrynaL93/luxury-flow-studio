@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 export const Process = () => {
  const {lang}=useLang(); const ua=lang==="ua"; const steps=T.process.steps[lang];
- return <section id="process" className="py-16 md:py-24"><div className="container">
+ return <section id="process" className="py-14 md:py-20"><div className="container">
  <div className="border-t border-border pt-6 grid md:grid-cols-[1fr_1fr] gap-5 items-end mb-10 md:mb-14">
  <div><p className="font-mono text-xs uppercase tracking-widest text-primary-glow mb-4">{ua?"Метод роботи":"Our method"}</p><h2 className="font-display font-bold text-4xl md:text-5xl">{T.process.title[lang]}</h2></div>
  <p className="text-muted-foreground max-w-sm md:justify-self-end">{ua?"Від першої розмови до запуску. Зрозумілі етапи та послідовна реалізація.":"From the first conversation to launch. Clear stages and a structured implementation."}</p></div>
