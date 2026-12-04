@@ -97,7 +97,7 @@ export default {
         "float": "float 6s ease-in-out infinite",
       },
       fontFamily: {
-        display: ['Unbounded', 'system-ui', 'sans-serif'],
+        display: ['Golos Text', 'system-ui', 'sans-serif'],
         sans: ['Golos Text', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
