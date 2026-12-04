@@ -35,12 +35,12 @@ export const Stats = () => {
   return (
     <section ref={ref} className="py-12 md:py-16">
       <div className="container">
-        <div className="glass-strong rounded-xl overflow-hidden">
-          <div className="grid grid-cols-3 gap-3 md:gap-8 p-5 md:p-10">
-            {stats.map(([value,label]) => <div key={value} className="text-center"><div className="font-display font-bold text-2xl sm:text-4xl md:text-5xl text-primary-glow tabular-nums"><span aria-hidden="true">{value==="5.0/5"?(5*progress).toFixed(1)+"/5":Math.floor(parseInt(value,10)*progress)+"+"}</span><span className="sr-only">{value}</span></div><div className="text-xs sm:text-sm text-muted-foreground mt-2">{label}</div></div>)}
+        <div className="border-y border-border">
+          <div className="grid grid-cols-3 gap-3 md:gap-8 py-6 md:py-10">
+            {stats.map(([value,label]) => <div key={value} className="text-left"><div className="font-display font-bold text-2xl sm:text-4xl md:text-5xl text-primary-glow tabular-nums"><span aria-hidden="true">{value==="5.0/5"?(5*progress).toFixed(1)+"/5":Math.floor(parseInt(value,10)*progress)+"+"}</span><span className="sr-only">{value}</span></div><div className="text-xs sm:text-sm text-muted-foreground mt-2">{label}</div></div>)}
           </div>
-          <div className="grid md:grid-cols-3 border-t border-border divide-y md:divide-y-0 md:divide-x divide-border">
-            {benefits.map(({Icon,title,desc}) => <div key={title} className="flex gap-4 p-5 md:p-7"><Icon size={23} className="text-primary-glow shrink-0 mt-1" aria-hidden="true"/><div><h3 className="font-semibold text-base mb-1">{title}</h3><p className="text-sm text-muted-foreground">{desc}</p></div></div>)}
+          <div className="grid md:grid-cols-3 border-t border-border gap-6 py-6">
+            {benefits.map(({Icon,title,desc}) => <div key={title} className="flex gap-3"><Icon size={23} className="text-primary-glow shrink-0 mt-1" aria-hidden="true"/><div><h3 className="font-semibold text-base mb-1">{title}</h3><p className="text-sm text-muted-foreground">{desc}</p></div></div>)}
           </div>
         </div>
       </div>
