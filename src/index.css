@@ -206,3 +206,13 @@ main article { border-radius: 0; }
 main h2 { letter-spacing: -.045em; }
 main .text-gradient-primary { color: hsl(var(--primary)); }
 main .shadow-glow, main .shadow-card, main .shadow-elegant { box-shadow: none; }
+
+/* Editorial motion */
+@keyframes editorial-enter { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion:no-preference) {
+ #top h1, #top h1 + p, #top h1 + p + div { animation:editorial-enter .65s var(--ease-out) both; }
+ #top h1 + p { animation-delay:.1s; } #top h1 + p + div { animation-delay:.2s; }
+ .motion-visible { animation:editorial-enter .65s var(--ease-out) both; }
+ #work article img { transition:transform .65s var(--ease-out); } #work article:hover img { transform:scale(1.035); }
+ main a svg { transition:transform .25s ease; } main a:hover svg { transform:translate(2px,-2px); }
+}
