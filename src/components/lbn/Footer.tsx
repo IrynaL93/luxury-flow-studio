@@ -22,7 +22,7 @@ export const Footer = () => {
   href="https://t.me/lbn_flow" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition">
   <Send size={16} />
 </a>
-            <a href="mailto:agencysmm2019@gmail.com" aria-label="Email" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition">
+            <a href="mailto:lbnflow.info@gmail.com" aria-label="Email" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition">
               <Mail size={16} />
             </a>
             <a href="https://www.instagram.com/lbnflow/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary-glow transition"><Instagram size={16} /></a>
@@ -34,6 +34,11 @@ export const Footer = () => {
             © {new Date().getFullYear()} LBN Flow. {T.footer.rights[lang]}
           </div>
         </div>
+        <nav aria-label={lang === "ua" ? "Правова інформація" : "Legal information"} className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          <a className="hover:text-primary-glow" href={`${import.meta.env.BASE_URL}leadflow/`}>LBN LeadFlow</a>
+          <a className="hover:text-primary-glow" href={`${import.meta.env.BASE_URL}privacy/`}>{lang === "ua" ? "Політика конфіденційності" : "Privacy policy"}</a>
+          <a className="hover:text-primary-glow" href={`${import.meta.env.BASE_URL}data-deletion/`}>{lang === "ua" ? "Видалення даних" : "Data deletion"}</a>
+        </nav>
       </div>
     </footer>
   );

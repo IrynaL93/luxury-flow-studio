@@ -9,6 +9,7 @@ import { Process } from "@/components/lbn/Process";
 import { Stack } from "@/components/lbn/Stack";
 import { Testimonials } from "@/components/lbn/Testimonials";
 import { Contact } from "@/components/lbn/Contact";
+import { Products } from "@/components/lbn/Products";
 import { Footer } from "@/components/lbn/Footer";
 
 const Index = () => {
@@ -24,6 +25,7 @@ const Index = () => {
       <Process />
       <Stack />
       <Testimonials />
+      <Products />
       <Contact />
       <Footer />
     </main>

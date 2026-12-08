@@ -39,8 +39,9 @@ export const Contact = () => {
                 {T.contact.form.message[lang]}
                 <textarea name="message" required rows={5} className="min-h-28 resize-y bg-transparent border-0 border-b border-border px-0 py-3 text-base text-foreground outline-none transition-colors focus:border-primary" />
               </label>
+              <p className="text-xs text-muted-foreground">{lang === "ua" ? "Форма відкриває ваш поштовий застосунок; повідомлення потрібно надіслати в ньому. Не вводьте паролі або інші секрети." : "This form opens your email app; send the message there. Do not enter passwords or other secrets."}</p>
               <button type="submit" className="group justify-self-start inline-flex items-center gap-5 px-6 py-3 bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
-                {T.contact.form.submit[lang]}
+                {lang === "ua" ? "Відкрити поштовий застосунок" : "Open email app"}
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
