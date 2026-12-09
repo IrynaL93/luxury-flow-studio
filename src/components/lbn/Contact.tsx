@@ -2,6 +2,7 @@ import { useLang } from "@/contexts/LangContext";
 import { translations as T } from "@/i18n/translations";
 import { useReveal } from "@/hooks/use-reveal";
 import { ArrowRight, Mail, Send } from "lucide-react";
+import { BusinessDetails } from "@/components/lbn/BusinessDetails";
 
 export const Contact = () => {
   const { lang } = useLang();
@@ -24,6 +25,7 @@ export const Contact = () => {
                   <Send size={18} />
                   {T.contact.telegram[lang]}
                 </a>
+                <BusinessDetails />
               </div>
             </div>
             <form action="mailto:lbnflow.info@gmail.com" method="post" encType="text/plain" className="grid gap-7">

@@ -1,6 +1,7 @@
 import { useLang } from "@/contexts/LangContext";
 import { translations as T } from "@/i18n/translations";
 import logo from "@/assets/logo.png";
+import { BusinessDetails } from "@/components/lbn/BusinessDetails";
 import { Mail, Send, Instagram, Linkedin } from "lucide-react";
 
 
@@ -34,6 +35,7 @@ export const Footer = () => {
             © {new Date().getFullYear()} LBN Flow. {T.footer.rights[lang]}
           </div>
         </div>
+        <div className="mt-6 border-t border-border/60 pt-5"><BusinessDetails compact /></div>
         <nav aria-label={lang === "ua" ? "Правова інформація" : "Legal information"} className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
           <a className="hover:text-primary-glow" href={`${import.meta.env.BASE_URL}leadflow/`}>LBN LeadFlow</a>
           <a className="hover:text-primary-glow" href={`${import.meta.env.BASE_URL}privacy/`}>{lang === "ua" ? "Політика конфіденційності" : "Privacy policy"}</a>
