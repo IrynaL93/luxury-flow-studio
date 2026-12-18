@@ -2,26 +2,30 @@ import { useRef, useState } from "react";
 import { ArrowUpRight, Maximize2, X } from "lucide-react";
 import { useLang } from "@/contexts/LangContext";
 import { ProjectCover } from "./ProjectCover";
-import psychologist from "@/assets/concept-psychologist.png";
-import coffee from "@/assets/concept-coffee.png";
-import depilation from "@/assets/concept-depilation-live.jpg";
-import nova from "@/assets/concept-nova-live.jpg";
+import psychologist from "@/assets/mock-psychologist-desktop.webp";
+import psychologistPhone from "@/assets/mock-psychologist-phone.webp";
+import coffee from "@/assets/mock-coffee-desktop.webp";
+import coffeePhone from "@/assets/mock-coffee-phone.webp";
+import depilation from "@/assets/mock-depilation-desktop.webp";
+import depilationPhone from "@/assets/mock-depilation-phone.webp";
+import nova from "@/assets/mock-nova-desktop.webp";
+import novaPhone from "@/assets/mock-nova-phone.webp";
 
 type Concept = {
-  id: string; title: string; uaTitle?: string; image: string;
+  id: string; title: string; uaTitle?: string; image: string; phone: string;
   ua: string; en: string;
   url?: string;
 };
 
 const concepts: Concept[] = [
-  {id:"psychologist",title:"Sofia Dembitska",uaTitle:"Софія Дембіцька",image:psychologist,ua:"Персональний сайт психолога та коуча.",en:"Personal website for a psychologist and coach.",url:"https://irynal93.github.io/iryna/"},
-  {id:"coffee",title:"VARTA COFFEE",image:coffee,ua:"Сайт сімейної кав’ярні з меню та атмосферною айдентикою.",en:"Family café website with a menu and a warm visual identity.",url:"https://irynal93.github.io/varta-coffe/"},
-  {id:"depilation",title:"Olena — Beauty Studio",uaTitle:"Олена — Beauty Studio",image:depilation,ua:"Концепт сайту майстра депіляції та оформлення брів.",en:"Website concept for a hair removal and brow specialist.",url:"https://alenashugar.netlify.app/"},
-  {id:"dental",title:"NOVA Dental Studio",image:nova,ua:"Концепт сайту стоматологічної клініки з мінімалістичним дизайном.",en:"Minimalist website concept for a dental clinic.",url:"https://tubular-cucurucho-91cafc.netlify.app/"},
+  {id:"psychologist",title:"Sofia Dembitska",uaTitle:"Софія Дембіцька",image:psychologist,phone:psychologistPhone,ua:"Персональний сайт психолога та коуча.",en:"Personal website for a psychologist and coach.",url:"https://irynal93.github.io/iryna/"},
+  {id:"coffee",title:"VARTA COFFEE",image:coffee,phone:coffeePhone,ua:"Сайт сімейної кав’ярні з меню та атмосферною айдентикою.",en:"Family café website with a menu and a warm visual identity.",url:"https://irynal93.github.io/varta-coffe/"},
+  {id:"depilation",title:"Olena — Beauty Studio",uaTitle:"Олена — Beauty Studio",image:depilation,phone:depilationPhone,ua:"Концепт сайту майстра депіляції та оформлення брів.",en:"Website concept for a hair removal and brow specialist.",url:"https://alenashugar.netlify.app/"},
+  {id:"dental",title:"NOVA Dental Studio",image:nova,phone:novaPhone,ua:"Концепт сайту стоматологічної клініки з мінімалістичним дизайном.",en:"Minimalist website concept for a dental clinic.",url:"https://tubular-cucurucho-91cafc.netlify.app/"},
 ];
 
 function ConceptVisual({ concept }: {concept:Concept}) {
-  return <ProjectCover image={concept.image} alt={concept.uaTitle||concept.title}/>;
+  return <ProjectCover image={concept.image} phone={concept.phone} alt={concept.uaTitle||concept.title}/>;
 }
 
 export const Concepts = () => {

@@ -1,15 +1,28 @@
-type Props = {image: string; alt: string; archived?: boolean};
+import studio from "@/assets/cover-formula.webp";
 
-/** Shared editorial treatment: authentic website screenshots, not simulated devices. */
-export function ProjectCover({image, alt, archived = false}: Props) {
+type Props = { image: string; phone: string; alt: string };
+
+/** A single photographic device composition; only the website screens change. */
+export function ProjectCover({ image, phone, alt }: Props) {
   return (
-    <div className="aspect-[16/10] w-full relative overflow-hidden flex items-center justify-center border border-[#354150] bg-[#222d3b]" style={{background:"linear-gradient(150deg, #374353 0%, #222c39 100%)"}}>
-      <div className="relative w-[92%] aspect-[2.17/1] overflow-hidden rounded-[5px] sm:rounded-lg bg-[#e8ebee] shadow-[0_12px_34px_rgba(0,0,0,0.38)] ring-1 ring-white/10 transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none">
-        {archived ? (
-          <img src={image} alt={alt} loading="lazy" decoding="async" className="absolute max-w-none h-auto" style={{width:"158.42%",left:"-19.36%",top:"-25.5%"}} />
-        ) : (
-          <img src={image} alt={alt} loading="lazy" decoding="async" className="absolute left-0 top-0 w-[101.1%] max-w-none h-full object-cover object-left-top"/>
-        )}
+    <div className="relative w-full aspect-[1440/901] overflow-hidden bg-[#c6c6c5]">
+      <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.015] motion-reduce:transform-none">
+        <img src={studio} alt="" aria-hidden="true" loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+          style={{ filter: "saturate(.23) brightness(.92)" }} />
+        {/* Mask the existing display, preserving the photographed aluminum body, bezel and keyboard. */}
+        <div className="absolute overflow-hidden bg-[#f2f2f2]"
+          style={{ left: "13.54%", top: "9.32%", width: "66.04%", height: "71.82%", borderRadius: ".85% / 1.24%" }}>
+          <img src={image} alt={alt} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
+        </div>
+        {/* The upright phone has a genuine portrait screenshot and an independent screen mask. */}
+        <div className="absolute overflow-hidden bg-[#f7f7f7]"
+          style={{ left: "82.71%", top: "33.96%", width: "15.14%", height: "56.05%", borderRadius: "11.93% / 5.15%" }}>
+          <img src={phone} alt="" aria-hidden="true" loading="lazy" decoding="async"
+            className="absolute w-full object-cover object-top" style={{ top: "5.94%", height: "94.06%" }} />
+          <div aria-hidden="true" className="absolute bg-[#080809] rounded-full"
+            style={{ left: "34.86%", top: "1.39%", width: "30.73%", height: "3.96%" }} />
+        </div>
       </div>
     </div>
   );
