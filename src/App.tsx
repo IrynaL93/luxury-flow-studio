@@ -15,7 +15,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <LangProvider>
-        <BrowserRouter basename="/luxury-flow-studio">
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="*" element={<NotFound />} />
