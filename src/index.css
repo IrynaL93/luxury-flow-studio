@@ -213,6 +213,5 @@ main .shadow-glow, main .shadow-card, main .shadow-elegant { box-shadow: none; }
  #top h1, #top h1 + p, #top h1 + p + div { animation:editorial-enter .65s var(--ease-out) both; }
  #top h1 + p { animation-delay:.1s; } #top h1 + p + div { animation-delay:.2s; }
  .motion-visible { animation:editorial-enter .65s var(--ease-out) both; }
- #work article img { transition:transform .65s var(--ease-out); } #work article:hover img { transform:scale(1.035); }
  main a svg { transition:transform .25s ease; } main a:hover svg { transform:translate(2px,-2px); }
 }
