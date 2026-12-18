@@ -3,8 +3,8 @@ import { ArrowUpRight, Maximize2, X } from "lucide-react";
 import { useLang } from "@/contexts/LangContext";
 import psychologist from "@/assets/concept-psychologist.png";
 import coffee from "@/assets/concept-coffee.png";
-import depilation from "@/assets/concept-depilation.webp";
-import nova from "@/assets/concept-nova.webp";
+import depilation from "@/assets/concept-depilation-live.jpg";
+import nova from "@/assets/concept-nova-live.jpg";
 
 type Concept = {
   id: string; title: string; uaTitle?: string; image: string;
@@ -15,8 +15,8 @@ type Concept = {
 const concepts: Concept[] = [
   {id:"psychologist",title:"Sofia Dembitska",uaTitle:"Софія Дембіцька",image:psychologist,ua:"Персональний сайт психолога та коуча.",en:"Personal website for a psychologist and coach.",format:"screen",tint:"#d7d1c7",url:"https://irynal93.github.io/iryna/"},
   {id:"coffee",title:"VARTA COFFEE",image:coffee,ua:"Сайт сімейної кав’ярні з меню та атмосферною айдентикою.",en:"Family café website with a menu and a warm visual identity.",format:"screen",tint:"#a8937f",url:"https://irynal93.github.io/varta-coffe/"},
-  {id:"depilation",title:"Olena — Beauty Studio",uaTitle:"Олена — Beauty Studio",image:depilation,ua:"Концепт сайту майстра депіляції та оформлення брів.",en:"Website concept for a hair removal and brow specialist.",format:"hero",tint:"#d8c5b5"},
-  {id:"dental",title:"NOVA Dental Studio",image:nova,ua:"Концепт сайту стоматологічної клініки з мінімалістичним дизайном.",en:"Minimalist website concept for a dental clinic.",format:"art",tint:"#d9d5c8"},
+  {id:"depilation",title:"Olena — Beauty Studio",uaTitle:"Олена — Beauty Studio",image:depilation,ua:"Концепт сайту майстра депіляції та оформлення брів.",en:"Website concept for a hair removal and brow specialist.",format:"screen",tint:"#d8c5b5",url:"https://alenashugar.netlify.app/"},
+  {id:"dental",title:"NOVA Dental Studio",image:nova,ua:"Концепт сайту стоматологічної клініки з мінімалістичним дизайном.",en:"Minimalist website concept for a dental clinic.",format:"screen",tint:"#d9d5c8",url:"https://tubular-cucurucho-91cafc.netlify.app/"},
 ];
 
 function ConceptVisual({ concept }: {concept:Concept}) {
