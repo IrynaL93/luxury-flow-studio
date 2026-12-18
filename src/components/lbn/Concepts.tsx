@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, Maximize2, X } from "lucide-react";
 import { useLang } from "@/contexts/LangContext";
+import { ProjectCover } from "./ProjectCover";
 import psychologist from "@/assets/concept-psychologist.png";
 import coffee from "@/assets/concept-coffee.png";
 import depilation from "@/assets/concept-depilation-live.jpg";
@@ -8,42 +9,19 @@ import nova from "@/assets/concept-nova-live.jpg";
 
 type Concept = {
   id: string; title: string; uaTitle?: string; image: string;
-  ua: string; en: string; tint: string; format: "screen" | "hero" | "art";
+  ua: string; en: string;
   url?: string;
 };
 
 const concepts: Concept[] = [
-  {id:"psychologist",title:"Sofia Dembitska",uaTitle:"Софія Дембіцька",image:psychologist,ua:"Персональний сайт психолога та коуча.",en:"Personal website for a psychologist and coach.",format:"screen",tint:"#d7d1c7",url:"https://irynal93.github.io/iryna/"},
-  {id:"coffee",title:"VARTA COFFEE",image:coffee,ua:"Сайт сімейної кав’ярні з меню та атмосферною айдентикою.",en:"Family café website with a menu and a warm visual identity.",format:"screen",tint:"#a8937f",url:"https://irynal93.github.io/varta-coffe/"},
-  {id:"depilation",title:"Olena — Beauty Studio",uaTitle:"Олена — Beauty Studio",image:depilation,ua:"Концепт сайту майстра депіляції та оформлення брів.",en:"Website concept for a hair removal and brow specialist.",format:"screen",tint:"#d8c5b5",url:"https://alenashugar.netlify.app/"},
-  {id:"dental",title:"NOVA Dental Studio",image:nova,ua:"Концепт сайту стоматологічної клініки з мінімалістичним дизайном.",en:"Minimalist website concept for a dental clinic.",format:"screen",tint:"#d9d5c8",url:"https://tubular-cucurucho-91cafc.netlify.app/"},
+  {id:"psychologist",title:"Sofia Dembitska",uaTitle:"Софія Дембіцька",image:psychologist,ua:"Персональний сайт психолога та коуча.",en:"Personal website for a psychologist and coach.",url:"https://irynal93.github.io/iryna/"},
+  {id:"coffee",title:"VARTA COFFEE",image:coffee,ua:"Сайт сімейної кав’ярні з меню та атмосферною айдентикою.",en:"Family café website with a menu and a warm visual identity.",url:"https://irynal93.github.io/varta-coffe/"},
+  {id:"depilation",title:"Olena — Beauty Studio",uaTitle:"Олена — Beauty Studio",image:depilation,ua:"Концепт сайту майстра депіляції та оформлення брів.",en:"Website concept for a hair removal and brow specialist.",url:"https://alenashugar.netlify.app/"},
+  {id:"dental",title:"NOVA Dental Studio",image:nova,ua:"Концепт сайту стоматологічної клініки з мінімалістичним дизайном.",en:"Minimalist website concept for a dental clinic.",url:"https://tubular-cucurucho-91cafc.netlify.app/"},
 ];
 
 function ConceptVisual({ concept }: {concept:Concept}) {
-  return <div className="aspect-[16/10] w-full overflow-hidden flex flex-col items-center justify-center" style={{background:concept.tint}}>
-    {concept.format==="art" ? <img src={concept.image} alt="NOVA Dental Studio — design mockup" loading="lazy" decoding="async" className="w-full h-full object-cover object-center"/> :
-      <div className="w-[88%]">
-        <div className="rounded-t-md sm:rounded-t-xl border-[5px] sm:border-[7px] border-[#242624] overflow-hidden bg-[#242624] shadow-xl">
-          {concept.format==="hero" ?
-            <div className="relative w-full aspect-[2.36/1] bg-[#f8f2eb] text-[#2e2420] overflow-hidden" style={{containerType:"inline-size"}}>
-              <img src={concept.image} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-center"/>
-              <div className="absolute inset-0" style={{background:"linear-gradient(90deg, rgba(255,250,245,.83) 0%, rgba(255,250,245,.45) 52%, transparent 78%)"}}/>
-              <div aria-hidden="true" className="absolute left-[4%] right-[4%] top-[5%] rounded-full flex items-center justify-between px-[4%] py-[2%] bg-[#fffaf5]/90 shadow-sm" style={{fontSize:"clamp(6px,1.6cqw,15px)"}}>
-                <strong>Олена · Beauty Studio</strong><span className="opacity-80">Про мене · Послуги · Прайс</span>
-              </div>
-              <div className="absolute left-[7%] top-[26%] w-[60%]">
-                <span className="uppercase tracking-widest text-[#6e5141] font-semibold block mb-[3%]" style={{fontSize:"clamp(5px,1.5cqw,14px)"}}>Beauty studio in Kropyvnytskyi</span>
-                <span className="font-serif font-bold leading-tight block" style={{fontSize:"clamp(12px,4.6cqw,54px)"}}>Депіляція та оформлення брів у Кропивницькому</span>
-                <span className="block text-[#6b625d] mt-[3%]" style={{fontSize:"clamp(6px,1.65cqw,19px)"}}>Професійний шугаринг та архітектура брів</span>
-              </div>
-            </div> :
-            <img src={concept.image} alt={concept.uaTitle||concept.title} loading="lazy" decoding="async" className="block w-[101.1%] max-w-none h-auto"/>
-          }
-        </div>
-        <div aria-hidden="true" className="-ml-[4%] w-[108%] h-2 sm:h-3 rounded-b-[50%] bg-gradient-to-b from-[#d4d4d4] to-[#7e8285] shadow-md"/>
-      </div>
-    }
-  </div>;
+  return <ProjectCover image={concept.image} alt={concept.uaTitle||concept.title}/>;
 }
 
 export const Concepts = () => {
@@ -60,7 +38,7 @@ export const Concepts = () => {
       <div className="grid md:grid-cols-2 gap-x-8 gap-y-12">
         {concepts.map(concept=><article key={concept.id} className="group border-b border-border overflow-hidden flex flex-col">
           <button type="button" onClick={()=>open(concept)} className="relative block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={ua?"Переглянути концепт "+(concept.uaTitle||concept.title):"View concept "+concept.title}>
-            <div className="overflow-hidden"><div className="transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none"><ConceptVisual concept={concept}/></div></div>
+            <ConceptVisual concept={concept}/>
             <span className="absolute bottom-3 right-3 rounded-full bg-background/90 p-2 text-foreground"><Maximize2 size={16}/></span>
           </button>
           <div className="py-5 flex flex-col flex-1">
